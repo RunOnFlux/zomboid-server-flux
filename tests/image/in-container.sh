@@ -27,7 +27,7 @@ check "the game's user is uid 1000" "1000" "$(id -u steam)"
 check "its home is where the data lives" "/home/steam" "$(getent passwd steam | cut -d: -f6)"
 check "the install and data folders exist and are the game's" "steam steam" "$(stat -c '%U %U' /home/steam/pz-dedicated /home/steam/Zomboid | sort -u | tr '\n' ' ' | sed 's/ $//')"
 check "steamcmd is bootstrapped for the game's user" "0" "$(status test -d /home/steam/.local/share/Steam/steamcmd)"
-check "the server's language exists" "0" "$(locale -a | grep -qi 'en_US.utf8'; echo $?)"
+check "the server's language exists" "0" "$(grep -qi 'en_US.utf8' <<<"$(locale -a)"; echo $?)"
 check "flux-config.py starts" "64" "$(status python3 /opt/flux/flux-config.py)"
 for script in flux-entrypoint.sh flux-scheduler.sh flux-restart.sh flux-updatewatch.sh flux-console.sh flux-version.sh flux-lib.sh; do
   check "${script} parses" "0" "$(status bash -n "/opt/flux/${script}")"

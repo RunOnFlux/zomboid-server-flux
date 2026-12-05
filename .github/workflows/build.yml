@@ -125,8 +125,9 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-      # The same image again with Build 41 as its default Steam branch (:b41). Only the last layer
-      # differs, so this is a cache hit.
+      # The same image again with Build 41 as its default Steam branch (:b41). FLUX_DEFAULT_BRANCH is
+      # declared before the package step, so that step runs again here: :b41 can carry newer package
+      # versions than :b42. The publish gate compares :b42 (:latest) only; :b41 follows it.
       - name: Build the Build 41 variant
         uses: docker/build-push-action@v6
         with:
